@@ -1,0 +1,44 @@
+# Multi-Account Calendar Configuration Example
+# Copy this file to config.yaml and fill in your account details
+
+accounts:
+  # Google Calendar accounts (Gmail)
+  - name: "Gmail Personal"
+    type: "google"
+    enabled: true
+    # Download credentials.json from Google Cloud Console
+    credentials_file: "credentials/gmail_personal.json"
+    # Token will be created automatically after first login
+    token_file: "credentials/gmail_personal_token.json"
+
+  - name: "Gmail Work"
+    type: "google"
+    enabled: true
+    credentials_file: "credentials/gmail_work.json"
+    token_file: "credentials/gmail_work_token.json"
+
+  # CalDAV accounts (iCloud, Nextcloud, etc.)
+  - name: "iCloud Calendar"
+    type: "caldav"
+    enabled: true
+    url: "https://caldav.icloud.com"
+    username: "your.email@icloud.com"
+    # Store password in environment variable ICLOUD_PASSWORD
+    password_env: "ICLOUD_PASSWORD"
+
+  - name: "Nextcloud Calendar"
+    type: "caldav"
+    enabled: false
+    url: "https://your-nextcloud.com/remote.php/dav"
+    username: "your_username"
+    password_env: "NEXTCLOUD_PASSWORD"
+
+settings:
+  # Default timezone for displaying events
+  timezone: "Europe/Rome"
+
+  # Number of days to fetch events (past and future)
+  days_range: 30
+
+  # Date format for display
+  date_format: "%d/%m/%Y %H:%M"
